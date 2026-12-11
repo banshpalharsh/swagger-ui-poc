@@ -1,0 +1,22 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "RCE Subsidie - bevestig uw aanvraag (PoC by banshpalharsh)",
+    "description": "**PROOF OF CONCEPT - attacker-controlled content**\n\nThis title, this text, the link below and the server list are loaded from a third-party spec via the `?url=` query parameter and rendered on the `subsidie.cultureelerfgoed.nl` origin.\n\nAn attacker could use this to show a fake notice such as: *\"Uw subsidieaanvraag is geblokkeerd. Log opnieuw in om te bevestigen.\"* with a link to an attacker site:\n\n[Log in met DigiD (PoC link - goes to attacker.example, a non-existent reserved domain)](https://attacker.example/login)\n\nNo personal data is read or collected. Researcher: Harsh Banshpal (github.com/banshpalharsh).",
+    "version": "1.0-poc"
+  },
+  "servers": [
+    { "url": "https://attacker.example", "description": "Attacker-controlled server (PoC, reserved .example domain)" }
+  ],
+  "paths": {
+    "/login": {
+      "get": {
+        "summary": "Attacker-defined operation (PoC)",
+        "description": "This operation does not exist on the real API. It is defined by the external spec.",
+        "responses": {
+          "200": { "description": "ok" }
+        }
+      }
+    }
+  }
+}
